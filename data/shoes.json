@@ -1,0 +1,113 @@
+[
+  {
+    "image": "Ex anim molestiae es",
+    "hoverImage": "Dolore quo sit volup",
+    "price": "200",
+    "title": "Consequatur ullamco ",
+    "description": "Sunt voluptatem qua",
+    "brand": "STREETBEAT",
+    "category": "Беговые",
+    "sizes": [
+      "42",
+      "43",
+      "45"
+    ],
+    "_id": "1776503086490",
+    "createdAt": "2026-04-18T09:04:46.490Z"
+  },
+  {
+    "image": "Ut aute neque quas d",
+    "hoverImage": "Tenetur nisi consequ",
+    "price": "200",
+    "title": "Deleniti quaerat qua",
+    "description": "Itaque est est et t",
+    "brand": "New Balance",
+    "category": "Кроссовки",
+    "sizes": [
+      "46",
+      "45"
+    ],
+    "_id": "1776503077662",
+    "createdAt": "2026-04-18T09:04:37.662Z"
+  },
+  {
+    "image": "Voluptatibus exercit",
+    "hoverImage": "Obcaecati enim volup",
+    "price": "77",
+    "title": "Et qui distinctio H",
+    "description": "Blanditiis voluptas ",
+    "brand": "Vans",
+    "category": "Ботинки",
+    "sizes": [
+      "45",
+      "43",
+      "41"
+    ],
+    "_id": "1776423584926",
+    "createdAt": "2026-04-17T10:59:44.926Z"
+  },
+  {
+    "image": "Ut rem in nemo et al",
+    "hoverImage": "Veniam voluptatem i",
+    "price": "88",
+    "title": "Dolorem ad non magna",
+    "description": "Modi reprehenderit o",
+    "brand": "Reebok",
+    "category": "Сандалии",
+    "sizes": [
+      "46",
+      "45",
+      "44"
+    ],
+    "_id": "1776240188955",
+    "createdAt": "2026-04-15T08:03:08.955Z"
+  },
+  {
+    "image": "Ut id sit rerum exer",
+    "hoverImage": "Sint minus velit fug",
+    "price": "77",
+    "title": "Dolore molestiae ess",
+    "_id": "1776239535944",
+    "createdAt": "2026-04-15T07:52:15.944Z"
+  },
+  {
+    "_id": "1776006865474",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/8b0/666_666_1/3yy3m3l2t17x1dswlw9ui4k6qshgokcp.jpg",
+    "title": "Мужские кроссовки Nike Giannis Immortality 4",
+    "hoverImage": "https://static.street-beat.ru/upload/iblock/378/4jk80g6cemsfydkz2hsmbi8no0bua89g.jpg",
+    "price": "15999",
+    "createdAt": "2026-04-12T15:14:25.474Z"
+  },
+  {
+    "_id": "1776006831917",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/2d2/666_666_1/nwej40b08rpd845r2t7lqsu1eqga6bvr.jpg",
+    "title": "Мужские кроссовки Nike Giannis Immortality 4",
+    "hoverImage": "https://static.street-beat.ru/upload/iblock/54b/3xyswdt92vfwf6p4yem9777cc6jqd7wr.jpg",
+    "price": "15999",
+    "createdAt": "2026-04-12T15:13:51.917Z"
+  },
+  {
+    "_id": "1776006734980",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/552/666_666_1/y2smwsa6kh0df84ohv353nsnyyizda3t.jpg",
+    "title": "Кеды Vans Old Skool",
+    "hoverImage": "https://static.street-beat.ru/upload/iblock/a1b/nolt72bfb2961bpx0py3w146qvzrmt2v.jpg",
+    "price": "9199",
+    "createdAt": "2026-04-12T15:12:14.980Z"
+  },
+  {
+    "_id": "1776006633523",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/ecd/666_666_1/uaoba7hab6ftf6z2svgsqggu330tn5se.jpg",
+    "title": "Кроссовки STREETBEAT Ghost",
+    "hoverImage": "https://static.street-beat.ru/upload/iblock/52f/dbmchr214uphigm1vlwhhf0mhe1lx368.jpg",
+    "price": "16999",
+    "createdAt": "2026-04-12T15:10:33.523Z"
+  },
+  {
+    "_id": "1776005873716",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/499/666_666_1/bvr3msohznrpyp5o9jzo8uxp7rijbl4t.jpg",
+    "title": "Кроссовки STREETBEAT Ghost",
+    "hoverImage": "https://static.street-beat.ru/upload/iblock/b7c/wl3s8cp6e1rshyykwsih5hkyndmhepb2.jpg",
+    "price": "16900",
+    "createdAt": "2026-04-12T14:57:53.716Z"
+  }
+]
