@@ -6,7 +6,7 @@ const Footer = () => {
       <div className="max-w-[1440px] mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-x-8 gap-y-12 mb-16">
           
-          {/* Column 1: О компании */}
+          
           <div className="flex flex-col gap-3">
             <h4 className="font-bold text-sm uppercase tracking-wider mb-2">О компании</h4>
             <a href="#" className="text-[13px] text-gray-500 hover:text-black transition-colors">Вакансии</a>
@@ -18,7 +18,6 @@ const Footer = () => {
             <a href="#" className="text-[13px] text-gray-500 hover:text-black transition-colors">Оферта</a>
           </div>
 
-          {/* Column 2: Помощь */}
           <div className="flex flex-col gap-3">
             <h4 className="font-bold text-sm uppercase tracking-wider mb-2">Помощь</h4>
             <a href="#" className="text-[13px] text-gray-500 hover:text-black transition-colors">Где мой заказ?</a>
@@ -28,7 +27,7 @@ const Footer = () => {
             <a href="#" className="text-[13px] text-gray-500 hover:text-black transition-colors">Подобрать размер</a>
           </div>
 
-          {/* Column 3: Бренды */}
+        
           <div className="flex flex-col gap-3">
             <h4 className="font-bold text-sm uppercase tracking-wider mb-2">Бренды</h4>
             <a href="#" className="font-bold text-[13px] hover:text-black">STREETBEAT</a>
@@ -39,7 +38,7 @@ const Footer = () => {
             <a href="#" className="text-[13px] text-gray-500 hover:text-black transition-colors">PUMA</a>
           </div>
 
-          {/* Column 4: Магазин */}
+          
           <div className="flex flex-col gap-3">
             <h4 className="font-bold text-sm uppercase tracking-wider mb-2">Магазин</h4>
             <a href="#" className="text-[13px] text-gray-500 hover:text-black transition-colors">Новая коллекция</a>
@@ -48,7 +47,7 @@ const Footer = () => {
             <a href="#" className="text-[13px] text-gray-500 hover:text-black transition-colors">Аксессуары</a>
           </div>
 
-          {/* Column 5 & 6: Newsletter & Apps */}
+          
           <div className="col-span-2 flex flex-col gap-8 lg:pl-10">
             <div>
               <p className="font-bold text-[15px] mb-4 leading-snug max-w-[300px]">
@@ -78,7 +77,7 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* Payment Logos */}
+           
             <div className="flex items-center gap-6 opacity-80">
                <img src="https://upload.wikimedia.org/wikipedia/ru/c/c7/%D0%A1%D0%91%D0%9F_%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF.svg" className="h-8" alt="СБП" />
                <img src="https://static.insales-cdn.com/images/products/1/6947/711400227/dolyami-logo-black.png" className="h-5" alt="Долями" />
@@ -86,7 +85,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Bar: Группа компаний */}
+      
         <div className="pt-10 border-t border-gray-300 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-wrap justify-center items-center gap-8 opacity-40 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
             <span className="font-black italic text-xl tracking-tighter">re:Store</span>

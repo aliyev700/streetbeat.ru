@@ -8,29 +8,23 @@ if (!MONGODB_URI) {
 
 let cached = (global as any).mongoose || { conn: null, promise: null };
 
+// Имя функции должно совпадать с тем, что ты импортируешь!
 export async function connectDB() {
   if (cached.conn) return cached.conn;
 
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
-      serverSelectionTimeoutMS: 15000, // Увеличиваем до 15 секунд
-      family: 4, // ПРИНУДИТЕЛЬНО IPv4 (это решает 90% проблем в Баку)
+      serverSelectionTimeoutMS: 15000,
+      family: 4, 
     };
 
-    console.log("=> Попытка установить соединение с IPv4...");
+    console.log("=> Подключение к MongoDB...");
     cached.promise = mongoose.connect(MONGODB_URI!, opts).then((m) => {
-      console.log("=> УСПЕХ: База StreetBeat подключена!");
+      console.log("=> База подключена!");
       return m;
     });
   }
-
-  try {
-    cached.conn = await cached.promise;
-  } catch (e) {
-    cached.promise = null;
-    throw e;
-  }
-
+  cached.conn = await cached.promise;
   return cached.conn;
 }

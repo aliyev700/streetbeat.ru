@@ -1,32 +1,34 @@
 "use client";
- 
 import Navbar from "@/components/layout/Navbar";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
- 
-const BRANDS = ["Все", "STREETBEAT", "New Balance", "The North Face", "Nike", "Puma", "Jordan", "Vans"];
- 
+const BRANDS = [
+  "Все",
+  "STREETBEAT",
+  "New Balance",
+  "The North Face",
+  "Nike",
+  "Puma",
+  "Jordan",
+  "Vans",
+];
 const ShoesPage = () => {
   const router = useRouter();
   const [shoes, setShoes] = useState<any[]>([]);
   const [activeBrand, setActiveBrand] = useState("Все");
- 
   useEffect(() => {
     fetch("/api/shoes")
       .then((res) => res.json())
       .then((data) => setShoes(data))
       .catch((err) => console.error("Error fetching shoes:", err));
   }, []);
- 
-  const filtered = activeBrand === "Все"
-    ? shoes
-    : shoes.filter((s) => s.brand === activeBrand);
- 
+  const filtered =
+    activeBrand === "Все"
+      ? shoes
+      : shoes.filter((s) => s.brand === activeBrand);
   return (
     <div className="min-h-screen bg-white mx-auto">
-      <Navbar />
- 
-      {/* Banner */}
+      <Navbar /> 
       <div className="px-14 mt-5">
         <img
           className="w-full border-1 rounded-2xl object-cover"
@@ -34,18 +36,20 @@ const ShoesPage = () => {
           alt="Banner"
         />
       </div>
- 
-      {/* Breadcrumbs */}
+       
       <div className="px-14 mt-5 text-sm text-gray-500">
         <p>Главная / Каталог / Мужчины / Обувь</p>
       </div>
- 
+       
       <div className="px-14 mt-8 flex items-end justify-between">
-        <h1 className="text-3xl font-black italic uppercase tracking-tighter">Мужская обувь</h1>
-        <span className="text-sm text-gray-400 font-bold uppercase tracking-widest">{filtered.length} товаров</span>
+        <h1 className="text-3xl font-black italic uppercase tracking-tighter">
+          Мужская обувь
+        </h1>
+        <span className="text-sm text-gray-400 font-bold uppercase tracking-widest">
+          {filtered.length} товаров
+        </span>
       </div>
- 
-      {/* Brand Filter Tags */}
+       
       <div className="px-14 mt-5">
         <ul className="flex flex-wrap gap-2">
           {BRANDS.map((brand) => (
@@ -63,8 +67,7 @@ const ShoesPage = () => {
           ))}
         </ul>
       </div>
- 
-      {/* Products Grid */}
+       
       <div className="bg-[#eaeaea] mt-8 px-14 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filtered.map((item) => (
@@ -91,11 +94,14 @@ const ShoesPage = () => {
                     {item.brand}
                   </span>
                 )}
-                {/* Sizes preview on hover */}
+
                 {item.sizes?.length > 0 && (
                   <div className="absolute bottom-2 left-2 right-2 flex gap-1 flex-wrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     {item.sizes.slice(0, 5).map((s: string) => (
-                      <span key={s} className="bg-white text-black text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md shadow-sm">
+                      <span
+                        key={s}
+                        className="bg-white text-black text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md shadow-sm"
+                      >
                         {s}
                       </span>
                     ))}
@@ -107,22 +113,28 @@ const ShoesPage = () => {
                   </div>
                 )}
               </div>
- 
+               
               {item.title && (
-                <p className="mt-3 text-sm font-bold text-gray-800 line-clamp-1">{item.title}</p>
+                <p className="mt-3 text-sm font-bold text-gray-800 line-clamp-1">
+                  {item.title}
+                </p>
               )}
               {item.brand && (
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{item.brand}</p>
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                  {item.brand}
+                </p>
               )}
               <p className="mt-1 text-lg font-black italic text-gray-900">
                 {Number(item.price).toLocaleString("ru-RU")} ₽
               </p>
             </div>
           ))}
- 
+           
           {filtered.length === 0 && (
             <div className="col-span-full text-center py-20 text-gray-400 font-bold uppercase tracking-widest italic">
-              {shoes.length === 0 ? "Загрузка товаров..." : "Нет товаров по выбранному бренду"}
+              {shoes.length === 0
+                ? "Загрузка товаров..."
+                : "Нет товаров по выбранному бренду"}
             </div>
           )}
         </div>
@@ -130,5 +142,4 @@ const ShoesPage = () => {
     </div>
   );
 };
- 
 export default ShoesPage;

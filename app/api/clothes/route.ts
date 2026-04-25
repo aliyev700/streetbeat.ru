@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
- 
 const FILE_PATH = path.join(process.cwd(), "data", "clothes.json");
- 
 function readData() {
   try {
     if (!fs.existsSync(FILE_PATH)) {
@@ -13,13 +11,13 @@ function readData() {
       return [];
     }
     return JSON.parse(fs.readFileSync(FILE_PATH, "utf-8"));
-  } catch { return []; }
+  } catch {
+    return [];
+  }
 }
- 
 export async function GET() {
   return NextResponse.json(readData());
 }
- 
 export async function POST(req: Request) {
   const body = await req.json();
   const items = readData();
@@ -32,7 +30,6 @@ export async function POST(req: Request) {
   fs.writeFileSync(FILE_PATH, JSON.stringify(items, null, 2));
   return NextResponse.json(newItem, { status: 201 });
 }
- 
 export async function DELETE(req: Request) {
   const { id } = await req.json();
   let items = readData();

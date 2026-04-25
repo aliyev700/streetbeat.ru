@@ -1,113 +1,158 @@
 [
   {
-    "image": "Ex anim molestiae es",
-    "hoverImage": "Dolore quo sit volup",
-    "price": "200",
-    "title": "Consequatur ullamco ",
-    "description": "Sunt voluptatem qua",
-    "brand": "STREETBEAT",
-    "category": "Беговые",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/882/666_666_1/x6hjj2zz5205xeeiuipe2xo75r4wuiq6.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/0db/666_666_1/fr2kixoymw6sifqn4ic70mu7jyn90iod.jpg",
+    "price": "6999",
+    "title": "adidas adiFOM IIInfinity",
+    "description": "Мужские мюли adidas adiFOM IIInfinity силуэт вдохновлен классическими баскетбольными кроссовками начала 2000-х — adidas Crazy 1. Мюли имеют характерные обтекаемые формы и скульптурные линии, напоминающие дизайн спортивных суперкаров.",
+    "brand": "Nike",
+    "category": "Кроссовки",
     "sizes": [
-      "42",
-      "43",
-      "45"
+      "39",
+      "40",
+      "41",
+      "42"
     ],
-    "_id": "1776503086490",
-    "createdAt": "2026-04-18T09:04:46.490Z"
+    "_id": "1777070713076",
+    "createdAt": "2026-04-24T22:45:13.076Z"
   },
   {
-    "image": "Ut aute neque quas d",
-    "hoverImage": "Tenetur nisi consequ",
-    "price": "200",
-    "title": "Deleniti quaerat qua",
-    "description": "Itaque est est et t",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/302/666_666_1/5nzcqv8fp0cpaa0dqo2ahaqhs9rrouxo.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/bc0/666_666_1/sw8tuxllziawst7ty3zwsbnu9db0nxhb.jpg",
+    "price": "21000",
+    "title": "Reebok Club C Revenge Vintage",
+    "description": "Архивные Reebok Club C Revenge Vintage актуальны во все времена. Верх из кожи обеспечивает мягкость и комфорт. Перфорация хорошо циркулирует воздух, позволяя контролировать температуру стопы. Прочная резиновая подошва защищает пару от истирания и обеспечивает уверенность не только на теннисном корте, но и на улицах города. Кажется, даже функциональность пары меркнет перед стильными винтажными акцентами в виде махровой подкладки и ретро логотипа бренда.",
+    "brand": "Nike",
+    "category": "Кроссовки",
+    "sizes": [
+      "36",
+      "37",
+      "38"
+    ],
+    "_id": "1777070667357",
+    "createdAt": "2026-04-24T22:44:27.357Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/f23/666_666_1/u08696jrpf8eswrot8m17w4nkprbpop8.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/970/666_666_1/ll7cbhffu7r8w6vspvhwhcwhcg142xdc.jpg",
+    "price": "16000",
+    "title": "Reebok DMX Series 3000",
+    "description": "",
+    "brand": "Jordan",
+    "category": "Кроссовки",
+    "sizes": [
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "_id": "1777070520015",
+    "createdAt": "2026-04-24T22:42:00.015Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/24e/666_666_1/4agawa4n9dn04uslugy4m3zsg2bo2jks.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/a37/666_666_1/j7yo3o48uuvrv3ztkgdc2wd41oulpxlt.jpg",
+    "price": "6500",
+    "title": "Hikes Marble Clogs",
+    "description": "",
+    "brand": "Jordan",
+    "category": "Кроссовки",
+    "sizes": [
+      "40",
+      "42",
+      "41",
+      "43"
+    ],
+    "_id": "1777070423394",
+    "createdAt": "2026-04-24T22:40:23.394Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/017/666_666_1/cg1zhh7my0kucb37b42ruycr4jtgijmq.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/6eb/666_666_1/241irya4uqrnv5rt07boisi6y1vana7q.jpg",
+    "price": "23300",
+    "title": "The North Face Verto Approach",
+    "description": "",
+    "brand": "The North Face",
+    "category": "Кроссовки",
+    "sizes": [
+      "36",
+      "37",
+      "39",
+      "41",
+      "40"
+    ],
+    "_id": "1777070220058",
+    "createdAt": "2026-04-24T22:37:00.058Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/ffe/666_666_1/4afsvkl1wwlea1fheznko7mvlhk9ukgp.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/0e7/666_666_1/rvuqzn0e5qvex1qfdwhrv7mbk3snyd56.jpg",
+    "price": "13000",
+    "title": "Nike Zoom Vomero 5",
+    "description": "Верх кроссовок Nike Zoom Vomero 5 изготовлен из сетчатого текстиля с добавлением вставок из прочного и гибкого PU для дополнительной фиксации стопы. Амортизация Zoom Air отвечает за легкий уверенный шаг. Резиновая подошва дополнена ярко выраженным протектором, который создает надежное сцепление с поверхностью.",
+    "brand": "Nike",
+    "category": "Кроссовки",
+    "sizes": [
+      "37",
+      "38",
+      "39",
+      "40",
+      "42"
+    ],
+    "_id": "1777070183825",
+    "createdAt": "2026-04-24T22:36:23.825Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/e8e/666_666_1/fg51dt048qdiwao1wg1mgrbwmzsbkx07.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/4b9/666_666_1/5d0t52o25t3jaxu4d2j9onvrefgrgcgo.jpg",
+    "price": "249999",
+    "title": "New Balance 1000",
+    "description": "Кроссовки New Balance 1000 были выпущены в 1999 году. Актуальный дизайн и технологии выделяют пару среди множества беговых моделей. Верх кроссовок создан из дышащего текстиля и прочной синтетической кожи. За амортизацию отвечает технология ABZORB. Специальная вставка Stability Web поддерживает стопы во время активного движения. Резиновая подметка с цепким протектором минимизирует скольжение и добавляет уверенности на любой поверхности.",
     "brand": "New Balance",
     "category": "Кроссовки",
     "sizes": [
-      "46",
-      "45"
-    ],
-    "_id": "1776503077662",
-    "createdAt": "2026-04-18T09:04:37.662Z"
-  },
-  {
-    "image": "Voluptatibus exercit",
-    "hoverImage": "Obcaecati enim volup",
-    "price": "77",
-    "title": "Et qui distinctio H",
-    "description": "Blanditiis voluptas ",
-    "brand": "Vans",
-    "category": "Ботинки",
-    "sizes": [
-      "45",
+      "38",
+      "44",
       "43",
-      "41"
+      "41",
+      "42"
     ],
-    "_id": "1776423584926",
-    "createdAt": "2026-04-17T10:59:44.926Z"
+    "_id": "1777070117809",
+    "createdAt": "2026-04-24T22:35:17.809Z"
   },
   {
-    "image": "Ut rem in nemo et al",
-    "hoverImage": "Veniam voluptatem i",
-    "price": "88",
-    "title": "Dolorem ad non magna",
-    "description": "Modi reprehenderit o",
-    "brand": "Reebok",
-    "category": "Сандалии",
-    "sizes": [
-      "46",
-      "45",
-      "44"
-    ],
-    "_id": "1776240188955",
-    "createdAt": "2026-04-15T08:03:08.955Z"
-  },
-  {
-    "image": "Ut id sit rerum exer",
-    "hoverImage": "Sint minus velit fug",
-    "price": "77",
-    "title": "Dolore molestiae ess",
-    "_id": "1776239535944",
-    "createdAt": "2026-04-15T07:52:15.944Z"
-  },
-  {
-    "_id": "1776006865474",
-    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/8b0/666_666_1/3yy3m3l2t17x1dswlw9ui4k6qshgokcp.jpg",
-    "title": "Мужские кроссовки Nike Giannis Immortality 4",
-    "hoverImage": "https://static.street-beat.ru/upload/iblock/378/4jk80g6cemsfydkz2hsmbi8no0bua89g.jpg",
-    "price": "15999",
-    "createdAt": "2026-04-12T15:14:25.474Z"
-  },
-  {
-    "_id": "1776006831917",
-    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/2d2/666_666_1/nwej40b08rpd845r2t7lqsu1eqga6bvr.jpg",
-    "title": "Мужские кроссовки Nike Giannis Immortality 4",
-    "hoverImage": "https://static.street-beat.ru/upload/iblock/54b/3xyswdt92vfwf6p4yem9777cc6jqd7wr.jpg",
-    "price": "15999",
-    "createdAt": "2026-04-12T15:13:51.917Z"
-  },
-  {
-    "_id": "1776006734980",
-    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/552/666_666_1/y2smwsa6kh0df84ohv353nsnyyizda3t.jpg",
-    "title": "Кеды Vans Old Skool",
-    "hoverImage": "https://static.street-beat.ru/upload/iblock/a1b/nolt72bfb2961bpx0py3w146qvzrmt2v.jpg",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/641/666_666_1/rm4qs2mbra9pnudvx96ok9o6x92ih6tc.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/124/666_666_1/iky27lg5z52jl9abdcyjo5sycl0v3774.jpg",
     "price": "9199",
-    "createdAt": "2026-04-12T15:12:14.980Z"
+    "title": "Vans Old Skool",
+    "description": "Любимая обувь скейтбордистов и серферов заслуживает отдельного стеллажа в гардеробе поклонников уличной культуры. Оригинальная низкая форма из плотного текстиля дополнена замшевыми вставками в пяточной части и зоне мыска. Логотип на боковых сторонах выполнен из натуральной кожи. Вафельная резиновая подошва обеспечивает отличную амортизацию и гарантирует надежное сцепление с поверхностью. Классическое сочетание цветов позволяет комбинировать модель Vans Old Skool с любыми вещами и создавать аутфиты, которые не останутся незамеченными.",
+    "brand": "Vans",
+    "category": "Кроссовки",
+    "sizes": [
+      "36",
+      "37",
+      "40",
+      "41",
+      "42"
+    ],
+    "_id": "1777070017716",
+    "createdAt": "2026-04-24T22:33:37.716Z"
   },
   {
-    "_id": "1776006633523",
-    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/ecd/666_666_1/uaoba7hab6ftf6z2svgsqggu330tn5se.jpg",
-    "title": "Кроссовки STREETBEAT Ghost",
-    "hoverImage": "https://static.street-beat.ru/upload/iblock/52f/dbmchr214uphigm1vlwhhf0mhe1lx368.jpg",
-    "price": "16999",
-    "createdAt": "2026-04-12T15:10:33.523Z"
-  },
-  {
-    "_id": "1776005873716",
-    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/499/666_666_1/bvr3msohznrpyp5o9jzo8uxp7rijbl4t.jpg",
-    "title": "Кроссовки STREETBEAT Ghost",
-    "hoverImage": "https://static.street-beat.ru/upload/iblock/b7c/wl3s8cp6e1rshyykwsih5hkyndmhepb2.jpg",
-    "price": "16900",
-    "createdAt": "2026-04-12T14:57:53.716Z"
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/cb5/666_666_1/yj26n29zq5u5fhhw0cxhp0xf918z9d93.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/311/666_666_1/g3mda4ky0ntd9wki64zu3mhfh8op4ev9.jpg",
+    "price": "18199",
+    "title": "The North Face Hedgehog",
+    "description": "Кроссовки The North Face Hedgehog 06 выполнены из натуральной замши и текстиля. Усиленный мысок обеспечивает дополнительную защиту от внешних воздействий. Шнуровка с металлическими люверсами позволяет настроить плотность посадки под себя. Мягкий язычек с перфорацией отвечает за циркуляцию воздуха. Подошва Vibram® с цепким протектором минимизирует скольжение и добавляет уверенности каждому шагу.",
+    "brand": "Nike",
+    "category": "Кроссовки",
+    "sizes": [
+      "37",
+      "38",
+      "39",
+      "40"
+    ],
+    "_id": "1777069941796",
+    "createdAt": "2026-04-24T22:32:21.796Z"
   }
 ]

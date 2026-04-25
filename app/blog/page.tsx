@@ -26,15 +26,13 @@ export default function BlogPage() {
       try {
         const res = await fetch("/api/blog");
         
-        // Если прилетел HTML вместо JSON, выводим текст ошибки
         if (!res.ok) {
           throw new Error(`Ошибка сервера: ${res.status}`);
         }
 
         const data = await res.json();
         
-        // ФИЛЬТР: Показывать только 'published'. 
-        // Если ничего не видишь - временно закомментируй filter
+     
         const onlyPublished = data.filter((p: BlogPost) => p.status === "published");
         setPosts(onlyPublished);
       } catch (err) {
@@ -59,7 +57,7 @@ export default function BlogPage() {
       <div className="max-w-350 mx-auto px-6 py-10 text-black">
         <h1 className="text-3xl font-bold mb-6">Блог</h1>
 
-        {/* Теги */}
+
         <div className="flex gap-2 flex-wrap mb-8">
           {TAGS.map((tag) => (
             <button
@@ -84,7 +82,7 @@ export default function BlogPage() {
           </div>
         ) : (
           <div className="space-y-4">
-            {/* Верхняя сетка */}
+            
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {featured && (
                 <Link href={`/blog/${featured.slug}`} className="md:col-span-1 h-[300px] relative group rounded-2xl overflow-hidden">
@@ -103,7 +101,7 @@ export default function BlogPage() {
               ))}
             </div>
 
-            {/* Нижняя сетка */}
+         
             {rest.length > 3 && (
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                 {rest.slice(3).map(post => (

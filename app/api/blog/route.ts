@@ -1,42 +1,41 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
+import mongoose from "mongoose";
+import Blog from "@/models/blog";
 
-const BLOG_PATH = path.join(process.cwd(), "data", "blog_posts.json");
-
-function readBlogs() {
-  try {
-    if (!fs.existsSync(BLOG_PATH)) {
-      const dir = path.dirname(BLOG_PATH);
-      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(BLOG_PATH, "[]");
-      return [];
-    }
-    return JSON.parse(fs.readFileSync(BLOG_PATH, "utf-8"));
-  } catch { return []; }
+async function dbConnect() {
+  if (mongoose.connection.readyState >= 1) return;
+  const uri = process.env.MONGODB_URI || process.env.MONGODB || "";
+  if (!uri) throw new Error("MONGODB_URI is not defined");
+  await mongoose.connect(uri);
 }
 
 export async function GET() {
-  return NextResponse.json(readBlogs());
+  await dbConnect();
+  const posts = await Blog.find({}).sort({ createdAt: -1 });
+  return NextResponse.json(posts);
 }
 
 export async function POST(req: Request) {
-  const body = await req.json();
-  const posts = readBlogs();
-  const newPost = { 
-    ...body, 
-    _id: Date.now().toString(), 
-    createdAt: new Date().toISOString() 
-  };
-  posts.unshift(newPost);
-  fs.writeFileSync(BLOG_PATH, JSON.stringify(posts, null, 2));
-  return NextResponse.json(newPost, { status: 201 });
+  try {
+    await dbConnect();
+    const body = await req.json();
+    
+    
+    const newPost = await Blog.create(body);
+    return NextResponse.json(newPost);
+  } catch (err: any) {
+    console.error("Ошибка API:", err);
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
 }
 
 export async function DELETE(req: Request) {
-  const { id } = await req.json();
-  let posts = readBlogs();
-  posts = posts.filter((p: any) => p._id !== id);
-  fs.writeFileSync(BLOG_PATH, JSON.stringify(posts, null, 2));
-  return NextResponse.json({ success: true });
+  try {
+    await dbConnect();
+    const { id } = await req.json();
+    await Blog.findByIdAndDelete(id);
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    return NextResponse.json({ error: "Ошибка удаления" }, { status: 500 });
+  }
 }

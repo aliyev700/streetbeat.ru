@@ -1,43 +1,55 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
- 
-const FILE_PATH = path.join(process.cwd(), "data", "applications.json");
- 
-function readData() {
-  try {
-    if (!fs.existsSync(FILE_PATH)) {
-      const dir = path.dirname(FILE_PATH);
-      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(FILE_PATH, "[]");
-      return [];
-    }
-    return JSON.parse(fs.readFileSync(FILE_PATH, "utf-8"));
-  } catch { return []; }
-}
- 
+import { connectDB } from "@/lib/mongodb"; // Проверь, что путь и имя файла совпадает!
+import mongoose from "mongoose";
+
+// Схема (убедись, что она не конфликтует с другими)
+const ApplicationSchema = new mongoose.Schema({
+  name: String,
+  phone: String,
+  email: String,
+  resume: String,
+  status: { type: String, default: "new" }
+}, { timestamps: true });
+
+// Инициализация модели с проверкой
+const Application = mongoose.models.Application || mongoose.model("Application", ApplicationSchema);
+
 export async function GET() {
-  return NextResponse.json(readData());
+  try {
+    console.log("--- Начинаю запрос GET /api/applications ---");
+    
+    await connectDB();
+    console.log("--- Подключение к БД успешно ---");
+
+    const data = await Application.find({}).sort({ createdAt: -1 });
+    console.log(`--- Найдено записей: ${data.length} ---`);
+
+    return NextResponse.json(data);
+  } catch (err: any) {
+    console.error("ОШИБКА В GET /api/applications:", err);
+    
+    // Возвращаем текст ошибки прямо в ответ, чтобы ты увидел его в браузере
+    return NextResponse.json({ 
+      message: "Ошибка на стороне сервера", 
+      error: err.message,
+      stack: err.stack 
+    }, { status: 500 });
+  }
 }
- 
+
 export async function POST(req: Request) {
-  const body = await req.json();
-  const items = readData();
-  const newItem = {
-    ...body,
-    _id: Date.now().toString(),
-    status: "new",
-    createdAt: new Date().toISOString(),
-  };
-  items.unshift(newItem);
-  fs.writeFileSync(FILE_PATH, JSON.stringify(items, null, 2));
-  return NextResponse.json(newItem, { status: 201 });
-}
- 
-export async function DELETE(req: Request) {
-  const { id } = await req.json();
-  let items = readData();
-  items = items.filter((i: any) => i._id !== id);
-  fs.writeFileSync(FILE_PATH, JSON.stringify(items, null, 2));
-  return NextResponse.json({ success: true });
+  try {
+    await connectDB();
+    const body = await req.json();
+    
+    if (!body.name || !body.phone) {
+      return NextResponse.json({ error: "Имя и телефон обязательны" }, { status: 400 });
+    }
+
+    const newApp = await Application.create(body);
+    return NextResponse.json(newApp, { status: 201 });
+  } catch (err: any) {
+    console.error("ОШИБКА В POST /api/applications:", err);
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
 }

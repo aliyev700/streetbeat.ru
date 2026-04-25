@@ -14,8 +14,9 @@ const PRESET_SIZES_CLOTHES = ["XS", "S", "M", "L", "XL", "XXL", "3XL"];
 const SHOE_BRANDS = ["Nike", "adidas", "New Balance", "Puma", "Reebok", "Vans", "The North Face", "Jordan", "Carhartt", "STREETBEAT"];
 const SHOE_CATEGORIES = ["Кроссовки", "Ботинки", "Сандалии", "Слипоны", "Кеды", "Беговые"];
 const PRESET_SIZES_SHOES = ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"];
-// --- Интеsрфейсы данных ---
+
 interface BlogPost {
+  image: string | Blob | undefined;
   _id?: string;
   title: string;
   slug: string;
@@ -58,12 +59,12 @@ interface Payment {
   userId: string;
   email: string;
   amount: number;
-  receiptUrl: string; // Ссылка на фото чека в Firebase
+  receiptUrl: string; 
   status: "pending" | "confirmed" | "rejected";
   createdAt: string;
 }
 
-// --- Стили и компоненты UI ---
+
 const statusStyles: Record<string, { bg: string; color: string; label: string }> = {
   published:  { bg: "#DCFCE7", color: "#15803D", label: "Published" },
   draft:      { bg: "#F3F4F6", color: "#6B7280", label: "Draft" },
@@ -81,11 +82,18 @@ function Badge({ status }: { status: string }) {
   );
 }
 
-// ─── СЕКЦИЯ: БЛОГ ───────────────────────────────────────────────────────────
 function BlogSection({ onCountChange }: { onCountChange: (n: number) => void }) {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", slug: "", status: "draft" as const });
+  
+ 
+  const [form, setForm] = useState({ 
+    title: "", 
+    slug: "", 
+    status: "draft" as const, 
+    image: "",
+    excerpt: "" 
+  });
 
   const fetchPosts = async () => {
     try {
@@ -101,73 +109,142 @@ function BlogSection({ onCountChange }: { onCountChange: (n: number) => void }) 
   useEffect(() => { fetchPosts(); }, []);
 
   const handleSave = async () => {
-    if (!form.title) return alert("Введите заголовок");
-    const res = await fetch("/api/blog", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...form,
-        slug: form.slug || form.title.toLowerCase().replace(/\s+/g, "-")
-      }),
-    });
-    if (res.ok) { setForm({ title: "", slug: "", status: "draft" }); setShowForm(false); fetchPosts(); }
+    if (!form.title || !form.image) return alert("Введите заголовок и URL изображения");
+    
+    try {
+      const res = await fetch("/api/blog", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          slug: form.slug || form.title.toLowerCase().replace(/\s+/g, "-")
+        }),
+      });
+
+      if (res.ok) { 
+      
+        setForm({ title: "", slug: "", status: "draft", image: "", excerpt: "" }); 
+        setShowForm(false); 
+        fetchPosts(); 
+      }
+    } catch (err) {
+      console.error("Ошибка сохранения:", err);
+    }
   };
 
   const handleDelete = async (id: string) => {
     if (!confirm("Удалить пост?")) return;
-    await fetch("/api/blog", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+    await fetch("/api/blog", { 
+      method: "DELETE", 
+      headers: { "Content-Type": "application/json" }, 
+      body: JSON.stringify({ id }) 
+    });
     fetchPosts();
   };
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
         <h2 className="text-xl font-black italic uppercase tracking-tighter">Статьи Блога</h2>
-        <button onClick={() => setShowForm(!showForm)} className="bg-black text-white px-4 py-2 rounded-xl text-xs font-bold uppercase flex items-center gap-2">
+        <button 
+          onClick={() => setShowForm(!showForm)} 
+          className="bg-black text-white px-4 py-2 rounded-xl text-xs font-bold uppercase flex items-center gap-2 hover:bg-[#f15923] transition-colors"
+        >
           {showForm ? "Закрыть" : <><Plus size={14}/> Новый пост</>}
         </button>
       </div>
 
       {showForm && (
-        <div className="bg-gray-50 p-5 rounded-2xl border border-gray-200 mb-6 space-y-4">
+        <div className="bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-4 shadow-inner">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
                <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Заголовок</p>
-               <input className="w-full bg-white border border-gray-200 p-3 rounded-xl text-sm outline-none focus:border-black transition-all" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} />
+               <input 
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl text-sm outline-none focus:border-black transition-all" 
+                value={form.title} 
+                onChange={e => setForm({ ...form, title: e.target.value })} 
+               />
             </div>
             <div className="space-y-1">
                <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Slug (URL)</p>
-               <input className="w-full bg-white border border-gray-200 p-3 rounded-xl text-sm outline-none focus:border-black transition-all" placeholder="автоматически, если пусто" value={form.slug} onChange={e => setForm({ ...form, slug: e.target.value })} />
+               <input 
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl text-sm outline-none focus:border-black transition-all" 
+                placeholder="автоматически" 
+                value={form.slug} 
+                onChange={e => setForm({ ...form, slug: e.target.value })} 
+               />
+            </div>
+            <div className="space-y-1 md:col-span-2">
+               <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">URL Изображения</p>
+               <input 
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl text-sm outline-none focus:border-black transition-all" 
+                placeholder="https://images.unsplash.com/..."
+                value={form.image} 
+                onChange={e => setForm({ ...form, image: e.target.value })} 
+               />
+            </div>
+            <div className="space-y-1 md:col-span-2">
+               <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Краткое описание (Excerpt)</p>
+               <textarea 
+                className="w-full bg-white border border-gray-200 p-3 rounded-xl text-sm outline-none focus:border-black transition-all h-20 resize-none" 
+                value={form.excerpt} 
+                onChange={e => setForm({ ...form, excerpt: e.target.value })} 
+               />
             </div>
           </div>
+
           <div className="flex justify-between items-center pt-2">
-            <select className="bg-white border border-gray-200 p-2.5 rounded-xl text-xs font-bold uppercase outline-none cursor-pointer" value={form.status} onChange={e => setForm({...form, status: e.target.value as any})}>
-              <option value="draft">Черновик</option>
-              <option value="published">Опубликовано</option>
+            <select 
+              className="bg-white border border-gray-200 p-2.5 rounded-xl text-xs font-bold uppercase outline-none cursor-pointer" 
+              value={form.status} 
+              onChange={e => setForm({...form, status: e.target.value as any})}
+            >
+              <option value="draft">📁 Черновик</option>
+              <option value="published">🚀 Опубликовано</option>
             </select>
-            <button onClick={handleSave} className="bg-yellow-400 text-black px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-black hover:text-white transition-all">Сохранить</button>
+            <button 
+              onClick={handleSave} 
+              className="bg-yellow-400 text-black px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-black hover:text-white transition-all shadow-lg shadow-yellow-100"
+            >
+              Сохранить
+            </button>
           </div>
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-gray-50 border-b border-gray-200">
+              <th className="p-4 text-[10px] font-bold text-gray-400 uppercase">Превью</th>
               <th className="p-4 text-[10px] font-bold text-gray-400 uppercase">Заголовок</th>
               <th className="p-4 text-[10px] font-bold text-gray-400 uppercase">Статус</th>
-              <th className="p-4 text-right"></th>
+              <th className="p-4"></th>
             </tr>
           </thead>
           <tbody>
             {posts.length === 0 ? (
-               <tr><td colSpan={3} className="p-10 text-center text-gray-300 font-bold uppercase italic text-xs">Статей пока нет</td></tr>
+               <tr><td colSpan={4} className="p-10 text-center text-gray-300 font-bold uppercase italic text-xs">Статей пока нет</td></tr>
             ) : posts.map(post => (
               <tr key={post._id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-                <td className="p-4 text-sm font-bold">{post.title}</td>
-                <td className="p-4"><Badge status={post.status} /></td>
+                <td className="p-4 w-20">
+                  <div className="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 border border-gray-200">
+                    <img src={post.image} className="w-full h-full object-cover" alt="" onError={(e) => (e.currentTarget.src = "https://placehold.co/100x100?text=Error")} />
+                  </div>
+                </td>
+                <td className="p-4">
+                  <div className="text-sm font-bold text-gray-900">{post.title}</div>
+                  <div className="text-[10px] text-gray-400 font-mono">{post.slug}</div>
+                </td>
+                <td className="p-4">
+                   <span className={`px-2 py-1 rounded-md text-[10px] font-bold uppercase ${post.status === 'published' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                    {post.status === 'published' ? 'Live' : 'Draft'}
+                   </span>
+                </td>
                 <td className="p-4 text-right">
-                  <button onClick={() => handleDelete(post._id!)} className="text-gray-300 hover:text-red-500 transition-colors"><Trash2 size={18} /></button>
+                  <button onClick={() => handleDelete(post._id!)} className="text-gray-300 hover:text-red-500 transition-colors p-2">
+                    <Trash2 size={18} />
+                  </button>
                 </td>
               </tr>
             ))}
@@ -178,14 +255,13 @@ function BlogSection({ onCountChange }: { onCountChange: (n: number) => void }) 
   );
 }
 
-// ─── СЕКЦИЯ: ВАКАНСИИ ────────────────────────────────────────────────────────
 function VacanciesSection({ onCountChange }: { onCountChange: (n: number) => void }) {
   const [vacs, setVacs] = useState<VacancyItem[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: "", location: "" });
 
   const fetchVacs = async () => {
-    const res = await fetch("/api/vacancies-list");
+    const res = await fetch("/api/vacancies");
     if (res.ok) {
       const data = await res.json();
       setVacs(data);
@@ -197,7 +273,7 @@ function VacanciesSection({ onCountChange }: { onCountChange: (n: number) => voi
 
   const handleSave = async () => {
     if (!form.title || !form.location) return alert("Заполни поля");
-    const res = await fetch("/api/vacancies-list", {
+    const res = await fetch("/api/vacancies", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
@@ -207,7 +283,7 @@ function VacanciesSection({ onCountChange }: { onCountChange: (n: number) => voi
 
   const handleDelete = async (id: string) => {
     if (!confirm("Удалить вакансию?")) return;
-    await fetch("/api/vacancies-list", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+    await fetch("/api/vacancies", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
     fetchVacs();
   };
 
@@ -254,7 +330,7 @@ function VacanciesSection({ onCountChange }: { onCountChange: (n: number) => voi
   );
 }
 
-// ─── СЕКЦИЯ: ОТКЛИКИ (APPLICATIONS) ──────────────────────────────────────────
+
 function ApplicationsSection({ onCountChange }: { onCountChange: (n: number) => void }) {
   const [apps, setApps] = useState<Application[]>([]);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -413,7 +489,7 @@ function ShoesSection({ onCountChange }: { onCountChange: (n: number) => void })
       {showForm && (
         <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 mb-6 space-y-5">
  
-          {/* Images */}
+          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
               <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">URL основной картинки *</p>
@@ -424,8 +500,7 @@ function ShoesSection({ onCountChange }: { onCountChange: (n: number) => void })
               <input className="w-full bg-white border border-gray-200 p-3 rounded-xl text-sm outline-none focus:border-black transition-all" placeholder="https://... (необязательно)" value={form.hoverImage} onChange={e => setForm({...form, hoverImage: e.target.value})} />
             </div>
           </div>
- 
-          {/* Title + Price */}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
               <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Название товара</p>
@@ -437,7 +512,7 @@ function ShoesSection({ onCountChange }: { onCountChange: (n: number) => void })
             </div>
           </div>
  
-          {/* Brand + Category */}
+         
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
               <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Бренд</p>
@@ -453,13 +528,13 @@ function ShoesSection({ onCountChange }: { onCountChange: (n: number) => void })
             </div>
           </div>
  
-          {/* Description */}
+        
           <div className="space-y-1">
             <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Описание</p>
             <textarea rows={2} className="w-full bg-white border border-gray-200 p-3 rounded-xl text-sm outline-none focus:border-black transition-all resize-none" placeholder="Короткое описание..." value={form.description} onChange={e => setForm({...form, description: e.target.value})} />
           </div>
  
-          {/* Sizes */}
+         
           <div className="space-y-3">
             <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Размеры EU</p>
             <div className="flex flex-wrap gap-2">
@@ -486,7 +561,6 @@ function ShoesSection({ onCountChange }: { onCountChange: (n: number) => void })
             )}
           </div>
  
-          {/* Preview */}
           {form.image && (
             <div className="flex items-center gap-4 p-4 bg-white rounded-2xl border border-gray-200">
               <img src={form.image} className="w-20 h-20 object-cover rounded-xl border border-gray-100" onError={e => (e.currentTarget.style.display = "none")} />
@@ -505,7 +579,7 @@ function ShoesSection({ onCountChange }: { onCountChange: (n: number) => void })
         </div>
       )}
  
-      {/* Table */}
+
       <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
@@ -632,7 +706,7 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
       {showForm && (
         <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 mb-6 space-y-5">
  
-          {/* Row 1 — Images */}
+        
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
               <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">URL основной картинки *</p>
@@ -654,7 +728,7 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
             </div>
           </div>
  
-          {/* Row 2 — Title + Price */}
+   
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
               <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Название товара</p>
@@ -677,7 +751,7 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
             </div>
           </div>
  
-          {/* Row 3 — Category + Brand */}
+        
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1">
               <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Категория</p>
@@ -701,7 +775,6 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
             </div>
           </div>
  
-          {/* Description */}
           <div className="space-y-1">
             <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Описание товара</p>
             <textarea
@@ -713,11 +786,11 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
             />
           </div>
  
-          {/* Sizes */}
+          
           <div className="space-y-3">
             <p className="text-[10px] font-bold text-gray-400 uppercase ml-1">Доступные размеры</p>
  
-            {/* Preset size buttons */}
+           
             <div className="flex flex-wrap gap-2">
               {PRESET_SIZES_CLOTHES.map((size) => (
                 <button
@@ -735,7 +808,7 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
               ))}
             </div>
  
-            {/* Custom size input */}
+           
             <div className="flex gap-2">
               <input
                 className="bg-white border border-gray-200 p-3 rounded-xl text-sm outline-none focus:border-black transition-all w-40"
@@ -753,7 +826,7 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
               </button>
             </div>
  
-            {/* Selected sizes display */}
+           
             {form.sizes.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-1">
                 {form.sizes.map((s) => (
@@ -771,7 +844,7 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
             )}
           </div>
  
-          {/* Preview */}
+       
           {form.image && (
             <div className="flex items-center gap-4 p-4 bg-white rounded-2xl border border-gray-200">
               <img
@@ -801,7 +874,7 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
         </div>
       )}
  
-      {/* Table */}
+     
       <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
         <table className="w-full text-left border-collapse">
           <thead>
@@ -869,6 +942,14 @@ function ClothesSection({ onCountChange }: { onCountChange: (n: number) => void 
 }
 
 
+
+
+import emailjs from "@emailjs/browser"; 
+
+const EMAILJS_SERVICE_ID = "service_gl96cg6"; 
+const EMAILJS_TEMPLATE_ID = "template_2y7qdii";
+const EMAILJS_PUBLIC_KEY = "_i0W0jBjvRHh2NKqo";
+
 function PaymentsSection({ onCountChange }: { onCountChange: (n: number) => void }) {
   const [payments, setPayments] = useState<any[]>([]);
 
@@ -883,13 +964,43 @@ function PaymentsSection({ onCountChange }: { onCountChange: (n: number) => void
 
   useEffect(() => { fetchPayments(); }, []);
 
-  const handleStatus = async (id: string, newStatus: string) => {
+
+  const sendConfirmationEmail = async (payment: any) => {
+    try {
+      const templateParams = {
+        to_email: payment.email,
+        amount: payment.amount,
+        receipt_url: payment.receiptUrl,
+        order_id: payment._id,
+        status: "ПОДТВЕРЖДЕН", 
+      };
+
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        templateParams,
+        EMAILJS_PUBLIC_KEY
+      );
+      console.log("✉️ Письмо подтверждения отправлено клиенту!");
+    } catch (error) {
+      console.error("Ошибка отправки письма:", error);
+    }
+  };
+
+  const handleStatus = async (payment: any, newStatus: string) => {
     const res = await fetch("/api/admin/payments", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, status: newStatus }),
+      body: JSON.stringify({ id: payment._id, status: newStatus }),
     });
-    if (res.ok) fetchPayments();
+
+    if (res.ok) {
+   
+      if (newStatus === "confirmed") {
+        await sendConfirmationEmail(payment);
+      }
+      fetchPayments();
+    }
   };
 
   return (
@@ -917,14 +1028,23 @@ function PaymentsSection({ onCountChange }: { onCountChange: (n: number) => void
                   <p className="text-sm font-bold">{p.email}</p>
                   <p className="text-lg font-black italic">{p.amount.toLocaleString()} ₽</p>
                 </td>
-                <td className="p-4"><Badge status={p.status} /></td>
+                <td className="p-4">
+                    
+                    <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase ${
+                        p.status === 'confirmed' ? 'bg-green-100 text-green-600' : 
+                        p.status === 'rejected' ? 'bg-red-100 text-red-600' : 'bg-yellow-100 text-yellow-600'
+                    }`}>
+                        {p.status}
+                    </span>
+                </td>
                 <td className="p-4 text-right">
                   {p.status === "pending" && (
                     <div className="flex justify-end gap-2">
-                      <button onClick={() => handleStatus(p._id, "confirmed")} className="bg-green-500 text-white p-2 rounded-lg hover:bg-black transition-colors">
+                     
+                      <button onClick={() => handleStatus(p, "confirmed")} className="bg-green-500 text-white p-2 rounded-lg hover:bg-black transition-colors">
                         ✓
                       </button>
-                      <button onClick={() => handleStatus(p._id, "rejected")} className="bg-red-500 text-white p-2 rounded-lg hover:bg-black transition-colors">
+                      <button onClick={() => handleStatus(p, "rejected")} className="bg-red-500 text-white p-2 rounded-lg hover:bg-black transition-colors">
                         ✕
                       </button>
                     </div>
@@ -942,12 +1062,11 @@ function PaymentsSection({ onCountChange }: { onCountChange: (n: number) => void
 
 
 
-// ─── ГЛАВНАЯ СТРАНИЦА АДМИНКИ ───────────────────────────────────────────────
 export default function AdminPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [password, setPassword] = useState("");
   const [section, setSection] = useState<Section>("vacancies");
-  // 1. Добавили payments в счетчики
+
   const [counts, setCounts] = useState({ 
     blog: 0, 
     applications: 0, 
@@ -980,7 +1099,7 @@ export default function AdminPage() {
 
   return (
     <div className="flex min-h-screen bg-[#F5F5F3] font-sans text-black">
-      {/* Sidebar */}
+   
       <aside className="w-64 bg-white border-r border-gray-200 fixed h-full z-10">
         <div className="p-8">
            <div className="text-xl font-black italic uppercase tracking-tighter">Street Beat</div>
@@ -988,7 +1107,7 @@ export default function AdminPage() {
         </div>
         <nav className="px-4 space-y-1">
           {[
-            { id: "payments", label: "Платежи", icon: <CreditCard size={18}/> }, // 2. Новая вкладка
+            { id: "payments", label: "Платежи", icon: <CreditCard size={18}/> },
             { id: "vacancies", label: "Вакансии", icon: <Briefcase size={18}/> },
             { id: "applications", label: "Отклики", icon: <MessageSquare size={18}/> },
             { id: "blog", label: "Блог", icon: <Newspaper size={18}/> },
@@ -1003,9 +1122,9 @@ export default function AdminPage() {
         </nav>
       </aside>
 
-      {/* Main Content */}
+
       <main className="ml-64 flex-1 p-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10"> {/* Увеличил сетку до 4 колонок */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10"> 
           <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Новые платежи</p>
             <p className="text-4xl font-black italic uppercase text-green-500">{counts.payments}</p>
@@ -1025,7 +1144,7 @@ export default function AdminPage() {
         </div>
 
         <div className="bg-white p-8 rounded-[40px] border border-gray-200 shadow-sm min-h-[600px]">
-          {/* 3. Условие отрисовки секции платежей */}
+          
           {section === "payments" && <PaymentsSection onCountChange={n => setCounts(c => ({...c, payments: n}))} />}
           
           {section === "vacancies" && <VacanciesSection onCountChange={n => setCounts(c => ({...c, vacancies: n}))} />}
@@ -1037,4 +1156,8 @@ export default function AdminPage() {
       </main>
     </div>
   );
+}
+
+function setForm(arg0: { title: string; slug: string; status: string; }) {
+  throw new Error("Function not implemented.");
 }

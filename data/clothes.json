@@ -1,84 +1,198 @@
 [
   {
-    "image": "Mollit perspiciatis",
-    "hoverImage": "Ea saepe dolores quo",
-    "price": "14",
-    "title": "Soluta ducimus quod",
-    "description": "Eos debitis accusan",
-    "category": "Футболки",
-    "brand": "Vans",
-    "sizes": [],
-    "_id": "1776542894618",
-    "createdAt": "2026-04-18T20:08:14.618Z"
-  },
-  {
-    "image": "Sapiente ullam dolor",
-    "hoverImage": "Iste quis exercitati",
-    "price": "91",
-    "title": "Fuga Debitis duis p",
-    "description": "Pariatur Eligendi q",
-    "category": "Толстовки",
-    "brand": "Nike",
-    "sizes": [],
-    "_id": "1776542884440",
-    "createdAt": "2026-04-18T20:08:04.440Z"
-  },
-  {
-    "image": "Autem pariatur Ipsu",
-    "hoverImage": "Cupidatat magni dolo",
-    "price": "66",
-    "title": "Aliquip est non sit",
-    "description": "Est quae voluptatem ",
-    "category": "Футболки",
-    "brand": "New Balance",
-    "sizes": [],
-    "_id": "1776238883453",
-    "createdAt": "2026-04-15T07:41:23.453Z"
-  },
-  {
-    "image": "https://images.unsplash.com/photo-1773332598414-44a45e364d85?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxfHx8ZW58MHx8fHx8",
-    "hoverImage": "https://images.unsplash.com/photo-1745131068087-56f5ec5fa498?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw1fHx8ZW58MHx8fHx8",
-    "price": "13444",
-    "title": "4434reds",
-    "description": "vfvdkvfdvjvffjkfjdfdfv",
-    "category": "Джинсы",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/e0f/666_666_1/frq2rud2qwdcf4sh47f1uedn9fmgugxu.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/e37/666_666_1/etcsggu8k992int331zeckse896nugj8.jpg",
+    "price": "7500",
+    "title": "PUMA BMW M Motorspor",
+    "description": "",
+    "category": "Аксессуары",
     "brand": "Puma",
     "sizes": [
       "M",
-      "XL",
-      "32",
-      "433"
+      "L",
+      "XL"
     ],
-    "_id": "1776164830793",
-    "createdAt": "2026-04-14T11:07:10.793Z"
+    "_id": "1777063831485",
+    "createdAt": "2026-04-24T20:50:31.485Z"
   },
   {
-    "image": "Recusandae Iusto su",
-    "hoverImage": "Quos animi perferen",
-    "price": "73",
-    "title": "Ut sit deserunt vit",
-    "description": "Nam qui eius et alia",
-    "category": "Аксессуары",
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/2be/666_666_1/73skrewyvf0ypmu41ur68qaupg3xa2pi.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/c89/666_666_1/4ilyfmwpl3xwd45e5gn8cwptwwsuc9m0.jpg",
+    "price": "7999",
+    "title": "PUMA F1 Essentials Logo Hoodie",
+    "description": "Худи PUMA F1 Essentials Logo Hoodie для поклонников Формулы-1 и комфортных образов на каждый день. Модель выполнена из мягкого хлопкового трикотажа. Материал приятен к телу и отлично циркулирует воздух. Капюшон на шнуровке защищает от ветра и пыли. За посадку отвечают эластичные манжеты и нижний край модели. Есть передний карман, в который можно прятать руки.",
+    "category": "Куртки",
     "brand": "Nike",
     "sizes": [
-      "32",
-      "54"
+      "M",
+      "L",
+      "XL"
     ],
-    "_id": "1776115523384",
-    "createdAt": "2026-04-13T21:25:23.384Z"
+    "_id": "1777063741165",
+    "createdAt": "2026-04-24T20:49:01.165Z"
   },
   {
-    "_id": "1776113597530",
-    "image": "Quis impedit odit s",
-    "title": "Qui sit ipsa eos ",
-    "price": "75",
-    "createdAt": "2026-04-13T20:53:17.530Z"
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/cee/666_666_1/takn34fc9sy4bsu71xg30slmibrr2y0q.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/c68/666_666_1/q0ueewcicb0ruleaqfo1gxwf1ycw21a3.jpg",
+    "price": "16990",
+    "title": "Napapijri Raincape Anorak Jacket",
+    "description": "Удлиненный анорак Napapijri Raincape Anorak Jacket стильно защитит от непогоды, где бы вы ни находились. Он выполнен из влагозащитной ткани с прошитыми и проклееными швами. При необходимости куртка полностью растегивается, превращаясь в настоящий тент, а когда на улице тепло и сухо — легко складывается в один из её карманов.",
+    "category": "Куртки",
+    "brand": "The North Face",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "_id": "1777063121956",
+    "createdAt": "2026-04-24T20:38:41.956Z"
   },
   {
-    "_id": "1776008239777",
-    "image": "Eos quo cumque ratio",
-    "title": "Pariatur Sit anim ",
-    "price": "35",
-    "createdAt": "2026-04-12T15:37:19.777Z"
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/70f/666_666_1/axfhxifnz3ahdp52ofdct74y47q5b38a.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/5c2/666_666_1/6b1o8nncwpnmfctmfcy5lrdjwovh3hv5.jpg",
+    "price": "18999",
+    "title": "The North Face Red Box Taslan Jacket",
+    "description": "Анорак The North Face Red Box Taslan Jacket выполнен из прочного материала. Технология WINDWALL™ защищает от порывов ветра. Модель дополнена эластичными манжетами, молнией 1/2, боковыми карманами и задним отсеком на молнии.",
+    "category": "Куртки",
+    "brand": "Reebok",
+    "sizes": [
+      "L",
+      "XXL",
+      "M"
+    ],
+    "_id": "1777063068872",
+    "createdAt": "2026-04-24T20:37:48.872Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/b84/666_666_1/zfbi8kicwt17rimx38of4t72aryfggdl.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/daf/666_666_1/6vjlmntiwr7bmot8gwmnbipebhmztfi7.jpg",
+    "price": "7699",
+    "title": "Alpha Industries × Keith Haring",
+    "description": "Худи Keith Haring х Alpha Industries из коллаборации бренда с легендарным американским художником и скульптором Китом Харингом. Коллекция создана, чтобы перенести культовый визуальный язык в современную уличную моду. Харинг вырос на нью-йоркской граффити-сцене 1980-х годов и в своем творчестве использовал смелые линии, яркие фигуры и повторяющиеся символы, делая искусство доступным, одновременно затрагивая социальные проблемы. Коллекция Keith Haring x Alpha Industries переносит его узнаваемые работы, включая танцующие фигуры, сияющие формы и графическую энергию, на традиционные силуэты Alpha Industries. В результате получилось слияние функциональности, уличной культуры и художественного самовыражения. Расслабленный силуэт худи Keith Haring х Alpha Industries добавляет комфорта. Модель выполнена их мягкой хлопковой ткани. Капюшон на шнуровке защищает от ветра. В передний карман можно прятать руки. За посадку отвечают эластичные манжеты и нижний край толстовки. Худи дополнена фирменным брендингом Alpha Industries и элементами творчества легендарного художника.",
+    "category": "Толстовки",
+    "brand": "Nike",
+    "sizes": [
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "_id": "1777063007453",
+    "createdAt": "2026-04-24T20:36:47.453Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/a09/666_666_1/xaytrnrnpetyj5zxc8r9of1trzgfi8ah.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/a5c/666_666_1/d21a3gu8fb74k2452isaxdsvjtkpfmul.jpg",
+    "price": "8999",
+    "title": "The North Face Simple Dome Light Regular Hoodie",
+    "description": "Мужская толстовка The North Face Simple Dome Light Regular Hoodie выполнена из мягкой хлопковой ткани. Материал приятен к телу и отлично циркулирует воздух. За посадку отвечают эластичные манжеты и нижний край модели. Капюшон защищает от ветра и прохлады.",
+    "category": "Толстовки",
+    "brand": "Puma",
+    "sizes": [
+      "S",
+      "M",
+      "XL"
+    ],
+    "_id": "1777062394777",
+    "createdAt": "2026-04-24T20:26:34.777Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/be8/666_666_1/1f9s7lvz75cepm0hdgrcx0ww69cf0w4w.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/df3/666_666_1/67ejv4dfic3b7e6fmfxibuc5sh7av6jv.jpg",
+    "price": "20999",
+    "title": "Carhartt WIP Brandon Pant",
+    "description": "Джинсы Carhartt WIP Brandon Pant выполнены из хлопкового денима. Модель свободного кроя дополнена карманами, металлическими заклепками и нашивкой с логотипом бренда.",
+    "category": "Джинсы",
+    "brand": "Carhartt",
+    "sizes": [
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "_id": "1777062332521",
+    "createdAt": "2026-04-24T20:25:32.521Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/fd9/666_666_1/78ksagu7ewvom1tf7joywkp5sfu2o8nm.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/db1/666_666_1/2dbf2t9l969ehnm3yngtozng8fca1b2m.jpg",
+    "price": "10199",
+    "title": "Alpha Industries CWU 36/P Relaxed Short",
+    "description": "Базовые мужские шорты расслабленного кроя Alpha Industries CWU 36/P Relaxed Short. Модель выполнена из прочной ткани. За посадку отвечает пояс на резинке. Множество карманов позволяют хранить все самое необходимое под рукой.\n\nАртикул",
+    "category": "Шорты",
+    "brand": "Carhartt",
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "_id": "1777062265237",
+    "createdAt": "2026-04-24T20:24:25.237Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/3ef/666_666_1/odrh8d8r1wzb2rg7xhqt5lj7g139h2kd.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/077/666_666_1/5ii7q6wak1yq10l5iwrgcfj1ivwpmouh.jpg",
+    "price": "4999",
+    "title": "STREETBEAT Basic Short",
+    "description": "Шорты STREETBEAT Basic Short выполнены из мягкого текстиля, который хорошо пропускает воздух. Свободная посадка позволяет носить их каждый день. В карманах можно хранить разные мелочи.",
+    "category": "Шорты",
+    "brand": "The North Face",
+    "sizes": [
+      "XS",
+      "S",
+      "M"
+    ],
+    "_id": "1777062191334",
+    "createdAt": "2026-04-24T20:23:11.334Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/a06/666_666_1/uos8xx5dbfam8ck0eoj80av9sf0uwx59.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/d27/666_666_1/kfnu3qga1o8i1gq2ukqe7h0x07mfd4r0.jpg",
+    "price": "7999",
+    "title": "Carhartt WIP Locked Tee",
+    "description": "Мужская футболка Carhartt WIP Locked Tee с акцентной графикой и фирменным логотипом. Модель выполнена из органического хлопка. Материал приятен к телу и отлично циркулирует воздух.",
+    "category": "Футболки",
+    "brand": "Vans",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "_id": "1777062124310",
+    "createdAt": "2026-04-24T20:22:04.310Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/387/666_666_1/a8v9v0jk21844yaiwtkx9hj957vbewzz.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/57a/666_666_1/5hbv00bpv86z96qsw08bdc4yge2dnsb8.jpg",
+    "price": "26996",
+    "title": "Alpha Industries × Keith Haring",
+    "description": "Бомбер Keith Haring х Alpha Industries из коллаборации бренда с легендарным американским художником и скульптором Китом Харингом. Коллекция создана, чтобы перенести культовый визуальный язык в современную уличную моду. Харинг вырос на нью-йоркской граффити-сцене 1980-х годов и в своем творчестве использовал смелые линии, яркие фигуры и повторяющиеся символы, делая искусство доступным, одновременно затрагивая социальные проблемы. Коллекция Keith Haring x Alpha Industries переносит его узнаваемые работы, включая танцующие фигуры, сияющие формы и графическую энергию, на традиционные силуэты Alpha Industries. В результате получилось слияние функциональности, уличной культуры и художественного самовыражения. Бомбер выполнен из нейлона, который защищает от влаги. За посадку отвечают эластичные манжеты и нижний край модели. Есть карманы, чтобы прятать руки. Куртка дополнена фирменным брендингом Alpha Industries и элементами творчества легендарного художника.",
+    "category": "Куртки",
+    "brand": "Nike",
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "_id": "1777062012956",
+    "createdAt": "2026-04-24T20:20:12.956Z"
+  },
+  {
+    "image": "https://static.street-beat.ru/upload/resize_cache/iblock/7f4/666_666_1/44x9uo934apz0ijr0w31gxbffvl05u73.jpg",
+    "hoverImage": "https://static.street-beat.ru/upload/resize_cache/iblock/602/666_666_1/h18drprsle3uevqwslake4l9cprlm1ec.jpg",
+    "price": "8999",
+    "title": "STREETBEAT Ghost Track Woven Shirt",
+    "description": "Эта модель — идеальное воплощение эстетики Y3K, где футуристичный дизайн встречается с функциональностью. Черная рубашка от STREETBEAT выполнена в трендовом оверсайз крое, что делает её ключевым элементом современного городского гардероба.\n\nАртикул\nSBM-SHIRT0003-001 \nЦвет\nЧерный\nСостав\n100% полиэстер\nСтрана производства\nКитай",
+    "category": "Футболки",
+    "brand": "Carhartt",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "_id": "1777061921105",
+    "createdAt": "2026-04-24T20:18:41.105Z"
   }
 ]

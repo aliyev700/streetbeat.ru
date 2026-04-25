@@ -10,7 +10,7 @@ export default function ShopCardPage() {
   const router = useRouter();
   const [cart, setCart] = useState<any[]>([]);
 
-  // 1. Загрузка данных и проверка прав
+
   useEffect(() => {
     if (!loading && !user) {
       router.replace("/auth");
@@ -26,14 +26,14 @@ export default function ShopCardPage() {
     }
   }, [user, loading, router]);
 
-  // 2. Функция удаления товара
+
   const handleRemove = (id: any, size: string) => {
     const updatedCart = cart.filter(item => !(item.id === id && item.size === size));
     setCart(updatedCart);
     localStorage.setItem("cart", JSON.stringify(updatedCart));
   };
 
-  // 3. Расчет общей суммы (защищенный от NaN)
+  
   const totalCartPrice = cart.reduce((acc, item) => {
     const price = Number(item.price) || 0;
     const qty = Number(item.quantity) || 1;
@@ -58,12 +58,11 @@ export default function ShopCardPage() {
         </h1>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          
-          {/* ЛЕВАЯ ЧАСТЬ: СПИСОК ТОВАРОВ */}
+         
           <div className="lg:col-span-2 space-y-6">
             {cart.length > 0 ? (
               cart.map((item, idx) => {
-                // Принудительное преобразование для каждой карточки
+               
                 const itemPrice = Number(item.price) || 0;
                 const itemQty = Number(item.quantity) || 1;
 
@@ -72,16 +71,16 @@ export default function ShopCardPage() {
                     key={`${item.id}-${idx}`} 
                     className="flex flex-col sm:flex-row items-center gap-6 bg-white p-6 rounded-[32px] border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
                   >
-                    {/* Изображение */}
+                   
                     <div className="w-32 h-32 bg-[#F5F5F3] rounded-2xl overflow-hidden flex-shrink-0">
                       <img 
-                        src={item.img || "/placeholder.png"} 
-                        alt={item.name} 
-                        className="w-full h-full object-cover"
-                      />
+  src={item.image || item.img || "/placeholder.png"} 
+  alt={item.name} 
+  className="w-full h-full object-cover"
+/>
                     </div>
                     
-                    {/* Инфо */}
+                    
                     <div className="flex-1 text-center sm:text-left">
                       <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">
                         Размер: {item.size}
@@ -96,7 +95,7 @@ export default function ShopCardPage() {
                       </p>
                     </div>
 
-                    {/* Кол-во и Удаление */}
+                  
                     <div className="flex items-center gap-6">
                       <div className="text-right hidden sm:block">
                         <p className="text-[10px] font-bold text-gray-300 uppercase tracking-widest">
@@ -120,7 +119,7 @@ export default function ShopCardPage() {
             )}
           </div>
 
-          {/* ПРАВАЯ ЧАСТЬ: ИТОГО */}
+         
           <div className="relative">
             <div className="sticky top-24 bg-white p-8 rounded-[35px] border-2 border-black shadow-[10px_10px_0px_0px_rgba(0,0,0,1)]">
               <h3 className="text-3xl font-black uppercase italic mb-8">Итого</h3>

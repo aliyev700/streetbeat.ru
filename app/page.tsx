@@ -14,8 +14,8 @@ export default function Home() {
       <Navbar />
 
       <div className="flex flex-col gap-6 min-h-screen">
-       
-        <Link href="/eee" onClick={() => console.log("Clicked on promo image")}>
+
+        <Link href="/new-collection" onClick={() => console.log("Clicked on promo image")}>
           <img
             src="https://static.street-beat.ru/upload/iblock/338/qtznq0acmk5auhh4sq297gonfn7t9vc6.jpg"
             alt="Promo"

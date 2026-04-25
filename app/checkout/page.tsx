@@ -1,3 +1,5 @@
+
+
 // "use client";
 
 // import { useState, useEffect } from "react";
@@ -5,6 +7,7 @@
 // import Navbar from "@/components/layout/Navbar";
 // import { Upload, AlertCircle, CheckCircle2, Loader2, ArrowLeft } from "lucide-react";
 // import { useAuth } from "@/app/auth/AuthContext";
+// import emailjs from "@emailjs/browser"; // ИМПОРТИРУЕМ
 
 // export default function CheckoutPage() {
 //   const { user, loading } = useAuth();
@@ -15,9 +18,13 @@
 //   const [totalCartPrice, setTotalCartPrice] = useState(0);
 //   const router = useRouter();
 
-//   // Твои рабочие данные Cloudinary
 //   const CLOUD_NAME = "da3atpqko"; 
 //   const UPLOAD_PRESET = "kz7z84qx";
+
+//   // ДАННЫЕ ИЗ EMAILJS (Заполни их из своего личного кабинета)
+//   const EMAILJS_SERVICE_ID = "service_gl96cg6"; 
+//   const EMAILJS_TEMPLATE_ID = "template_2y7qdii";
+//   const EMAILJS_PUBLIC_KEY = "_i0W0jBjvRHh2NKqo";
 
 //   useEffect(() => {
 //     if (!loading && !user) {
@@ -51,67 +58,77 @@
 //   };
 
 //   const handleUpload = async () => {
-//     if (!file) return alert("Пожалуйста, выберите фото чека");
-//     if (!user) return alert("Ошибка авторизации");
-
+//     if (!file) return alert("Выберите фото чека");
+    
 //     setStatus("uploading");
-//     setMessage("Загрузка изображения...");
+//     setMessage("Загрузка чека в облако...");
 
 //     try {
-//       // 1. Загрузка в Cloudinary (работает через fetch)
+//       // 1. Загрузка в Cloudinary
 //       const formData = new FormData();
 //       formData.append("file", file);
 //       formData.append("upload_preset", UPLOAD_PRESET);
 
-//       const cloudRes = await fetch(
-//         `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-//         { method: "POST", body: formData }
-//       );
-
-//       // Проверка на случай если Cloudinary вернет ошибку (не JSON)
-//       if (!cloudRes.ok) {
-//         const errorText = await cloudRes.text();
-//         console.error("Cloudinary Error Log:", errorText);
-//         throw new Error("Ошибка загрузки в облако");
-//       }
-
-//       const cloudData = await cloudRes.json();
-//       const downloadURL = cloudData.secure_url;
+//       const cloudRes = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+//         method: "POST",
+//         body: formData
+//       });
       
-//       if (!downloadURL) throw new Error("Не удалось получить ссылку на фото");
+//       if (!cloudRes.ok) throw new Error("Ошибка загрузки фото в Cloudinary");
+//       const cloudData = await cloudRes.json();
 
-//       setMessage("Сохранение в базу данных...");
+//       setMessage("Сохранение заказа в базу...");
 
-//       // 2. ОТПРАВКА В ТВОЙ API (Исправленный путь: /api/payments/create)
-//       const res = await fetch("/api/payments/create", {
+//       // 2. Отправка в API StreetBeat
+//       const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      
+//       const res = await fetch("/api/admin/payments", {
 //         method: "POST",
 //         headers: { "Content-Type": "application/json" },
 //         body: JSON.stringify({
-//           userId: user.uid,
-//           email: user.email,
+//           email: user?.email || "Guest",
 //           amount: totalCartPrice,
-//           receiptUrl: downloadURL,
+//           receiptUrl: cloudData.secure_url,
+//           items: cart
 //         }),
 //       });
 
-//       // Проверка ответа от твоего бэкенда
-//       if (res.ok) {
-//         setStatus("success");
-//         setMessage("Оплата отправлена на проверку!");
-//         localStorage.removeItem("cart"); // Чистим корзину только при успехе
-//       } else {
-//         const errData = await res.json();
-//         throw new Error(errData.error || "Ошибка сохранения в БД");
-//       }
+//       if (!res.ok) throw new Error("Ошибка при сохранении заказа в БД");
+
+//       const dbData = await res.json();
+//       console.log("Заказ в базе:", dbData);
+
+//       // 3. ОТПРАВКА ПИСЬМА ЧЕРЕЗ EMAILJS
+//       setMessage("Отправка уведомления на почту...");
+      
+//       const templateParams = {
+//         to_email: user?.email || "Guest",
+//         amount: totalCartPrice,
+//         receipt_url: cloudData.secure_url,
+//         order_id: dbData._id || "NEW_ORDER",
+//       };
+
+//       await emailjs.send(
+//         EMAILJS_SERVICE_ID,
+//         EMAILJS_TEMPLATE_ID,
+//         templateParams,
+//         EMAILJS_PUBLIC_KEY
+//       );
+
+//       console.log("✉️ Письмо успешно отправлено!");
+
+//       setStatus("success");
+//       setMessage("Оплата отправлена! Проверьте почту.");
+//       localStorage.removeItem("cart");
+
 //     } catch (err: any) {
-//       console.error("Full Error Stack:", err);
+//       console.error("DEBUG ERROR:", err);
 //       setStatus("error");
-//       setMessage(err.message || "Произошла ошибка при оплате");
+//       setMessage(err.message || "Произошла ошибка");
 //     }
 //   };
 
-//   if (loading) return null;
-
+//   // ... (весь твой return остается без изменений)
 //   return (
 //     <div className="min-h-screen bg-white">
 //       <Navbar />
@@ -172,20 +189,12 @@
 //           >
 //             {status === "uploading" ? "Обработка..." : status === "success" ? "Заказ отправлен" : "Подтвердить оплату"}
 //           </button>
-
-//           {status === "success" && (
-//             <button
-//               onClick={() => router.push("/")}
-//               className="w-full mt-4 bg-gray-100 text-black py-4 rounded-2xl font-black uppercase text-[10px] hover:bg-black hover:text-white transition-all"
-//             >
-//               Вернуться в магазин
-//             </button>
-//           )}
 //         </div>
 //       </div>
 //     </div>
 //   );
 // }
+
 
 
 
@@ -196,6 +205,8 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import { Upload, AlertCircle, CheckCircle2, Loader2, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/app/auth/AuthContext";
+
+// --- EMAILJS ОТСЮДА УДАЛЕН, ТАК КАК ОН ТЕПЕРЬ В ПАНЕЛИ АДМИНА ---
 
 export default function CheckoutPage() {
   const { user, loading } = useAuth();
@@ -244,10 +255,10 @@ export default function CheckoutPage() {
     if (!file) return alert("Выберите фото чека");
     
     setStatus("uploading");
-    setMessage("Отправка данных...");
+    setMessage("Загрузка чека в облако...");
 
     try {
-      // 1. Сначала Cloudinary (фото)
+      // 1. Загрузка в Cloudinary
       const formData = new FormData();
       formData.append("file", file);
       formData.append("upload_preset", UPLOAD_PRESET);
@@ -257,13 +268,15 @@ export default function CheckoutPage() {
         body: formData
       });
       
-      if (!cloudRes.ok) throw new Error("Ошибка загрузки фото");
+      if (!cloudRes.ok) throw new Error("Ошибка загрузки фото в Cloudinary");
       const cloudData = await cloudRes.json();
 
-      // 2. Сразу в Монго (заказ)
+      setMessage("Сохранение заказа в базу...");
+
+      // 2. Отправка в API (БЕЗ отправки письма здесь)
       const cart = JSON.parse(localStorage.getItem("cart") || "[]");
       
-      const res = await fetch("/api/payments/create", {
+      const res = await fetch("/api/admin/payments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -274,26 +287,21 @@ export default function CheckoutPage() {
         }),
       });
 
-      if (res.ok) {
-        setStatus("success");
-        setMessage("Оплата отправлена на проверку!");
-        localStorage.removeItem("cart");
-      } else {
-        const err = await res.json();
-        throw new Error(err.error || "Ошибка сохранения в базу");
-      }
+      if (!res.ok) throw new Error("Ошибка при сохранении заказа в БД");
+
+      setStatus("success");
+      setMessage("Оплата отправлена на проверку! Ожидайте подтверждения.");
+      localStorage.removeItem("cart");
+
     } catch (err: any) {
-      console.error(err);
+      console.error("DEBUG ERROR:", err);
       setStatus("error");
       setMessage(err.message || "Произошла ошибка");
     }
   };
 
-  if (loading) return null;
-
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+   <div className="min-h-screen bg-white">
       <div className="max-w-xl mx-auto px-5 py-10">
         <button 
           onClick={() => router.back()}
@@ -304,14 +312,14 @@ export default function CheckoutPage() {
 
         <div className="bg-white p-8 rounded-[40px] border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] text-center">
           <h1 className="text-3xl font-black uppercase italic mb-2 text-black">Оплата</h1>
-          
-          <div className="mb-8">
-            <p className="text-gray-400 font-bold text-[10px] uppercase tracking-widest">Сумма заказа:</p>
-            <p className="text-3xl font-black italic text-black">{totalCartPrice.toLocaleString('ru-RU')} ₽</p>
-          </div>
+          <div className="mb-8"></div>
+           <div className="mb-8">
+             <p className="text-gray-400 font-bold text-[10px] uppercase tracking-widest">Сумма заказа:</p>
+             <p className="text-3xl font-black italic text-black">{totalCartPrice.toLocaleString('ru-RU')} ₽</p>
+           </div>
 
           <div className="relative group cursor-pointer mb-6">
-            <input 
+             <input 
               type="file" 
               accept="image/*" 
               onChange={handleFileChange}
@@ -322,34 +330,34 @@ export default function CheckoutPage() {
               preview ? "border-black bg-gray-50" : "border-gray-100 group-hover:border-yellow-400"
             }`}>
               {preview ? (
-                <img src={preview} className="max-h-64 mx-auto rounded-xl shadow-lg object-contain" alt="Preview" />
-              ) : (
-                <div className="flex flex-col items-center gap-4 py-10">
-                  <Upload size={32} className="text-gray-300" />
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Прикрепите скриншот чека</p>
-                </div>
-              )}
-            </div>
-          </div>
+                 <img src={preview} className="max-h-64 mx-auto rounded-xl shadow-lg object-contain" alt="Preview" />
+               ) : (
+                 <div className="flex flex-col items-center gap-4 py-10">
+                   <Upload size={32} className="text-gray-300" />
+                   <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Прикрепите скриншот чека</p>
+                 </div>
+               )}
+             </div>
+           </div>
 
-          {status !== "idle" && (
-            <div className={`p-5 rounded-2xl flex items-center gap-4 text-left border mb-6 ${
-              status === "error" ? "bg-red-50 border-red-100 text-red-600" : 
-              status === "success" ? "bg-green-50 border-green-100 text-green-600" : 
-              "bg-gray-50 border-gray-100 text-gray-600"
-            }`}>
-              {status === "uploading" ? <Loader2 className="animate-spin shrink-0" /> : 
-               status === "error" ? <AlertCircle className="shrink-0" /> : <CheckCircle2 className="shrink-0" />}
-              <p className="text-[11px] font-black uppercase tracking-tight">{message}</p>
-            </div>
-          )}
+           {status !== "idle" && (
+             <div className={`p-5 rounded-2xl flex items-center gap-4 text-left border mb-6 ${
+               status === "error" ? "bg-red-50 border-red-100 text-red-600" : 
+               status === "success" ? "bg-green-50 border-green-100 text-green-600" : 
+               "bg-gray-50 border-gray-100 text-gray-600"
+             }`}>
+               {status === "uploading" ? <Loader2 className="animate-spin shrink-0" /> : 
+                status === "error" ? <AlertCircle className="shrink-0" /> : <CheckCircle2 className="shrink-0" />}
+               <p className="text-[11px] font-black uppercase tracking-tight">{message}</p>
+             </div>
+           )}
 
-          <button
+           <button
             onClick={handleUpload}
-            disabled={!file || status === "uploading" || status === "success"}
-            className="w-full bg-black text-white py-6 rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-yellow-400 hover:text-black transition-all disabled:opacity-20"
-          >
-            {status === "uploading" ? "Обработка..." : status === "success" ? "Заказ отправлен" : "Подтвердить оплату"}
+             disabled={!file || status === "uploading" || status === "success"}
+             className="w-full bg-black text-white py-6 rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-yellow-400 hover:text-black transition-all disabled:opacity-20"
+           >
+             {status === "uploading" ? "Обработка..." : status === "success" ? "Заказ отправлен" : "Подтвердить оплату"}
           </button>
         </div>
       </div>

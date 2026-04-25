@@ -258,7 +258,7 @@ export default function AuthPage() {
           <div className="mt-10 pt-6 border-t border-gray-100 flex items-center justify-center gap-2">
             <div className="w-7 h-7 bg-black rounded-lg flex items-center justify-center">
               <span className="text-yellow-400 font-black italic text-[10px]">
-                SB
+                StreetBeat
               </span>
             </div>
             <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
